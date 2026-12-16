@@ -11,7 +11,6 @@ export { ci } from "./ci";
 
 const deployBeta = steps.helmDeployOverSsh({
   name: "deploy-beta",
-  env: "beta",
   description: "Deploys the image to apps-beta with Helm, without an ingress, and checks it serves.",
   host: "oliver@bulwark-m2",
   hostKey: HOST_KEY,
@@ -26,7 +25,6 @@ const deployBeta = steps.helmDeployOverSsh({
 
 const deployProd = steps.helmDeployOverSsh({
   name: "deploy-prod",
-  env: "prod",
   description: "Deploys the image to apps with Helm and checks it serves.",
   host: "oliver@bulwark-m2",
   hostKey: HOST_KEY,
