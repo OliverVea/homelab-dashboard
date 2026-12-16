@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Self-contained: dependency updates merge themselves (Renovate's own merge on its nightly run) once olve/ci is green and the release is 3 days old.",
+  "extends": [
+    "config:recommended"
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "automerge": true,
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "enabledManagers": [
+    "dockerfile",
+    "bun",
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Image strings in the pipeline TypeScript. Only tags that start with a version number.",
+      "managerFilePatterns": [
+        "/(^|/)\\.pipelines/.+\\.ts$/"
+      ],
+      "matchStrings": [
+        "['\"](?<depName>(?:[a-z0-9][a-z0-9.-]*(?::[0-9]+)?/)?[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*)*):(?<currentValue>v?[0-9]+\\.[A-Za-z0-9._-]*)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?['\"]"
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One PR for all minor and patch bumps; majors get their own.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Our own images tagged latest, untagged or by a hash have no version to update.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "registry.ovea.pro/**",
+        "ghcr.io/olivervea/**",
+        "*.ovea.pro/**"
+      ],
+      "matchCurrentValue": "/^(latest|src-[0-9a-f]+|[0-9a-f]{7,64})?$/",
+      "enabled": false
+    }
+  ]
+}

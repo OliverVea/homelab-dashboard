@@ -1,24 +1,13 @@
 // Every push goes beta, then prod.
 import { pipeline, steps } from "@olivervea/pipelines";
 import * as M from "./models";
-import { BETA_SET, GITHUB_TOKEN, HOST_KEY, REGISTRY_MAP, SSH_PRIVATE_KEY } from "./shared";
+import { BETA_SET, HOST_KEY, SSH_PRIVATE_KEY } from "./shared";
 import { betaTest } from "./steps/beta-test";
+import { build, source } from "./steps/build";
 import { check } from "./steps/check";
 import { prodTest } from "./steps/prod-test";
 
-const source = steps.gitHubSource({
-  name: "source",
-  description: "Fetches the pushed commit from GitHub.",
-  token: GITHUB_TOKEN,
-});
-
-const build = steps.imageBuild({
-  name: "build",
-  description: "Builds the nginx image with the page baked in, with kaniko.",
-  repository: "homelab-dashboard",
-  registryMap: REGISTRY_MAP,
-  timeoutSeconds: 900,
-});
+export { ci } from "./ci";
 
 const deployBeta = steps.helmDeployOverSsh({
   name: "deploy-beta",
