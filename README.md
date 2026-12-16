@@ -73,3 +73,10 @@ limit** (60 requests per hour, per IP, shared by every binding) runs out; then r
 fetches fail with 403s. The pipeline keeps the last config it fetched, so a pushed fix seems to do
 nothing — check `pl binding status` before re-debugging a step. So the pipeline has a
 `GITHUB_TOKEN` secret, named as the binding's credentials key, even though the repo is public.
+
+## Dependency updates
+
+Renovate (self-hosted, nightly) opens the updates `renovate.json` allows. Once a release is 3 days
+old and `olve/ci` is green it adds the label `olve-queue`, and Olve.Pipelines' merge queue tests the
+pull request on the latest `main` and merges it. A pull request with a red check stays open as a
+blocker to fix.
