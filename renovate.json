@@ -1,15 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Self-contained: dependency updates merge themselves (Renovate's own merge on its nightly run) once olve/ci is green and the release is 3 days old.",
+  "description": "Self-contained: once olve/ci is green and the release is 3 days old, Renovate's nightly run labels a dependency update olve-queue, and Olve.Pipelines' merge queue tests it on the latest main and merges it.",
   "extends": [
     "config:recommended"
   ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "automerge": true,
-  "platformAutomerge": false,
-  "automergeType": "pr",
-  "automergeStrategy": "squash",
+  "automergeType": "label",
+  "automergeLabel": "olve-queue",
   "enabledManagers": [
     "dockerfile",
     "bun",
