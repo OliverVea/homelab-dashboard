@@ -9,7 +9,7 @@ const INGRESS_IP = "192.168.11.8";
 export const prodTest = implement(step({
   name: "prod-test",
   description: "Read-only: prod serves this commit's page, through its Service and through the ingress at home-private.ovea.pro.",
-  image: "alpine:3.22",
+  image: "alpine:3.25",
   input: { source: Source, release: HelmRelease },
   timeoutSeconds: 180,
 }), async ({ source, release }, ctx) => {
