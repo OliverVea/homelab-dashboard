@@ -7,7 +7,7 @@ import { PAGE, ensure, localFiles, readSite } from "../lib/site";
 export const check = implement(step({
   name: "check",
   description: "Checks every local link in the page exists, then lints the chart (`helm lint --strict`) with the beta and prod settings.",
-  image: "alpine:3.22",
+  image: "alpine:3.25",
   input: { source: Source },
   timeoutSeconds: 300,
 }), async ({ source }, ctx) => {

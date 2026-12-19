@@ -4,7 +4,7 @@ import { checkServesTree } from "../lib/site";
 export const betaTest = implement(step({
   name: "beta-test",
   description: "Checks beta serves exactly this commit's page and every local file it links.",
-  image: "alpine:3.22",
+  image: "alpine:3.25",
   input: { source: Source, release: HelmRelease },
   timeoutSeconds: 180,
 }), async ({ source, release }, ctx) => {
