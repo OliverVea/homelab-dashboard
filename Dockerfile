@@ -1,6 +1,6 @@
 # Static files on nginx. There is no build step and no framework — if this image
 # ever needs a bundler, the brief has been lost.
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 
 COPY site/ /usr/share/nginx/html/
 
