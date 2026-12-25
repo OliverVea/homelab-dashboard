@@ -76,7 +76,7 @@ nothing — check `pl binding status` before re-debugging a step. So the pipelin
 
 ## Dependency updates
 
-Renovate (self-hosted, nightly) opens the updates `renovate.json` allows. Once a release is 3 days
-old and `olve/ci` is green it adds the label `olve-queue`, and Olve.Pipelines' merge queue tests the
+Renovate (self-hosted, hourly) opens the updates `renovate.json` allows, only on Mondays and Thursdays, 00:00-03:59 UTC (security updates at any time).
+Once a release is 3 days old and `olve/ci` is green it adds the label `olve-queue` on its next run, whatever the day, and Olve.Pipelines' merge queue tests the
 pull request on the latest `main` and merges it. A pull request with a red check stays open as a
 blocker to fix.
