@@ -1,11 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Self-contained: once olve/ci is green and the release is 3 days old, Renovate's nightly run labels a dependency update olve-queue, and Olve.Pipelines' merge queue tests it on the latest main and merges it.",
+  "description": "Self-contained: once olve/ci is green and the release is 3 days old, Renovate opens dependency updates only on Mondays and Thursdays, 00:00-03:59 UTC (security updates at any time) and, on any hourly run, labels one olve-queue, and Olve.Pipelines' merge queue tests it on the latest main and merges it.",
   "extends": [
     "config:recommended"
   ],
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "timezone": "UTC",
+  "schedule": [
+    "* 0-3 * * 1,4"
+  ],
   "internalChecksFilter": "strict",
   "automerge": true,
   "automergeType": "label",
